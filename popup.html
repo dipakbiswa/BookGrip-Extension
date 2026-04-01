@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body { 
+                max-width: 720px; 
+                overflow-x: hidden; 
+                font-family: Arial, sans-serif; 
+                font-size: 12px; 
+            }
+			html
+			{
+				width: 720px;
+				height: 600px
+			}
+            input, textarea { 
+                width: 420px; 
+            }
+            input#save { 
+                font-weight: bold; width: auto; 
+            }
+        </style>
+        
+        <title>Intelligent Extension for Amazon</title>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,700,900|Display+Playfair:200,300,400,700"> 
+		<link rel="stylesheet" href="fonts/icomoon/style.css">
+		<link rel="stylesheet" href="static/css/bootstrap.min.css">
+		<link rel="stylesheet" href="static/css/magnific-popup.css">
+		<link rel="stylesheet" href="static/css/jquery-ui.css">
+		<link rel="stylesheet" href="static/css/owl.carousel.min.css">
+		<link rel="stylesheet" href="static/css/owl.theme.default.min.css">
+		<link rel="stylesheet" href="static/css/bootstrap-datepicker.css">
+		<link rel="stylesheet" href="static/fonts/flaticon/font/flaticon.css">
+		<link rel="stylesheet" href="static/css/aos.css">
+		<link rel="stylesheet" href="static/css/style.css">
+		<link rel="stylesheet" href="static/css/main.css">
+		<link rel="icon" href="bookgrip-logo.png">
+        <script src="popup.js"></script>
+		<script src="jquery.js"></script>
+		<script src="logout.js"></script>
+    </head>
+    <body>
+		<div class="container-fluid pt-1 pb-3 bg-white border">
+			<a href="bookgrip.com" target="_blank">
+				<span><img style="width: 6rem;" src="bookgrip-logo.png"/></span>
+			</a>
+			
+			<center>
+				<div class="row" id="loader">
+					<div class="col">
+						<div class="loader"></div>
+					</div>
+				</div>
+			</center>
+			
+			<div id="ProductInfo" style="display: None;">
+				<div class="row mb-3">
+					<div class="col-sm">
+						<div class="card">
+							<div class="card-body">
+									<b style="font-size:12px">Average BSR:</b>
+									<h4 id="bsrAvrg" style="color:#7e3af2"><b>...</b></h4>
+							</div>
+						</div>
+					</div>
+					
+					<div class="col-sm">
+						<div class="card">
+							<div class="card-body">
+									<b style="font-size:12px">Average Reviews:</b>
+									<h4 id="reviewsAvrg" style="color:#7e3af2"><b>...</b></h4>
+							</div>
+						</div>
+					</div>
+	
+					
+					<div class="col-sm">
+						<div class="card">
+							<div class="card-body">
+									<b style="font-size:12px">Average Sales:</b>
+									<h4 id="salesAvrg" style="color:#7e3af2"><b>....</b></h4>
+							</div>
+						</div>
+					</div>
+
+
+					<div class="col-sm">
+						<div class="card">
+							<div class="card-body">
+									<b style="font-size:12px">Average Price:</b>
+									<h4 id="prcAvrg" style="color:#7e3af2"><b>.......</b></h4>
+							</div>
+						</div>
+					</div>	
+	
+				</div>
+				<button id='refresh' style="font-size:11px; background-color: #7e3af2; /* Green */
+				border: none;
+				color: white;
+				padding: 8px 15px;
+				text-align: center;
+				text-decoration: none;
+				display: inline-block;
+				font-size: 16px; border-radius: 5px;">Clear Filter</button>
+
+				<a href="https://app.bookgrip.com/keyword-research" target="_blank" style="font-size:11px; background-color: #7e3af2; /* Green */
+				border: none;
+				color: white;
+				padding: 8px 15px;
+				text-align: center;
+				text-decoration: none;
+				display: inline-block;
+				font-size: 16px; border-radius: 5px;">Keyword Research</a>
+
+				<a href="https://app.bookgrip.com/studio" target="_blank" style="font-size:11px; background-color: #7e3af2; /* Green */
+				border: none;
+				color: white;
+				padding: 8px 15px;
+				text-align: center;
+				text-decoration: none;
+				display: inline-block;
+				font-size: 16px; border-radius: 5px;">Create Low Content Books</a>
+
+				<button id="logout" style="font-size:11px; background-color: red; /* Green */
+				border: none;
+				color: white;
+				padding: 8px 15px;
+				text-align: center;
+				text-decoration: none;
+				display: inline-block;
+				font-size: 16px; border-radius: 5px;">Logout</button>
+				<br>
+				&nbsp;
+				<div class="row">
+					<div class="col">					
+	
+						<div class="card">
+						<table id="productsTable" class="table table-hover">
+							
+							<!-- <table id="productsTable" class="table table-hover table-bordered table-striped"> -->
+							<thead>
+								<tr>
+									<th scope="col" style="width:4%; font-size:12px">Sl</th>
+									<th scope="col" style="width:41%; font-size:12px">Product Title</th>
+									<th scope="col" style="width:10%; font-size:11px"><button id="ap" style="color:#7e3af2">⬍</button>Price</th>
+									<th scope="col" style="width:10%; font-size:11px"><button id="ar" style="color:#7e3af2">⬍</button>Rate</th>
+									<th scope="col" style="width:10%; font-size:11px"><button id="are" style="color:#7e3af2">⬍</button>Rev</th>
+									<th scope="col" style="width:10%; font-size:11px"><button id="absr" style="color:#7e3af2">⬍</button>BSR</th>
+									<th scope="col" style="width:23%; font-size:11px"><button id="as" style="color:#7e3af2">⬍</button>Mo. Sales</th>
+									
+								</tr>
+							</thead>
+							
+							<tbody>
+                                 
+							</tbody>
+						</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+    </body>
+	
+</html>

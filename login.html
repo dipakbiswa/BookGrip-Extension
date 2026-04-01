@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KDP</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+      integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet" />
+    <link href="static/css/login.css" type="text/css" rel="stylesheet" />
+    <style>
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 5px solid;
+            border-color: #7e3af2 transparent;
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+        }
+        
+        @keyframes rotation {
+            0% {
+            transform: rotate(0deg);
+            }
+            100% {
+            transform: rotate(360deg);
+            }
+        } 
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="beforelogin">
+        <div><img src="icon.png" alt="kdp" /></div>
+        <!-- <form class="form1"> -->
+          <div class="email">
+            <input class="input1" type="email" id="email" placeholder="example@gmail.com" />
+            <p id="wrongemail"></p>
+          </div>
+          <div class="email">
+            <input class="input1" type="password" name="password" id="password" placeholder="Password" />
+            <p id="wrongpass"></p>
+          </div>
+          <div class="logdiv">
+            <button type="button" id="signin" class="login">
+              <p class="logtext">Log in</p>
+            </button>
+          </div>
+        <!-- </form> -->
+
+        <div class="account">
+          <div>
+            <p class="wrongpass">Incorrect email or password</p>
+          </div>
+          <div class="loader" id="loader"></div>
+
+          <hr class="line" />
+
+          <div class="logdiv">
+            <button class="login">
+              <a href="https://app.bookgrip.com/register" target="_blank" style="text-decoration: none; color: white">Sign up</a>
+            </button>
+
+            <p class="actext">Need Help/Support? Email me or Facebook DM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="jquery.js"></script>
+    <script src="login.js"></script>
+  </body>
+</html>
